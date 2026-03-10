@@ -1,86 +1,16 @@
-import { useState, useEffect, useRef } from "react";
-
-const NAV_LINKS = ["Home", "About", "Programs", "Admissions", "Faculty", "Contact"];
-
-const PROGRAMS = [
-  {
-    icon: "📖",
-    title: "Quranic Studies",
-    desc: "Comprehensive Quran memorization, Tajweed, and Tafseer with certified Huffaz teachers.",
-    level: "All Levels",
-  },
-  {
-    icon: "🕌",
-    title: "Islamic Sciences",
-    desc: "Deep study of Fiqh, Hadith, Aqeedah, and Islamic History grounded in authentic scholarship.",
-    level: "Intermediate",
-  },
-  {
-    icon: "✏️",
-    title: "Arabic Language",
-    desc: "Classical and Modern Standard Arabic — reading, writing, grammar, and conversation.",
-    level: "Beginner to Advanced",
-  },
-  {
-    icon: "🌟",
-    title: "Character Development",
-    desc: "Ethics, Akhlaq, and personal growth programs instilling lifelong Islamic values.",
-    level: "All Ages",
-  },
-  {
-    icon: "📚",
-    title: "Academic Excellence",
-    desc: "Integrated secular curriculum meeting national standards alongside Islamic education.",
-    level: "Full-Time",
-  },
-  {
-    icon: "👨‍👩‍👧",
-    title: "Family Programs",
-    desc: "Weekend and evening classes for families to learn and grow together in faith.",
-    level: "All Ages",
-  },
-];
-
-const STATS = [
-  { value: "500+", label: "Students Enrolled" },
-  { value: "25+", label: "Years of Excellence" },
-  { value: "40+", label: "Qualified Scholars" },
-  { value: "98%", label: "Graduate Success Rate" },
-];
-
-const TESTIMONIALS = [
-  {
-    name: "Sister Fatima A.",
-    role: "Parent",
-    text: "Maktab Imamia has transformed my children's lives. The balance of Islamic and academic education here is unmatched. My son completed his Hifz while excelling in his O-Levels.",
-    initial: "F",
-  },
-  {
-    name: "Brother Yusuf K.",
-    role: "Alumni",
-    text: "The values of Knowledge, Faith, and Ethics instilled in me here became my compass in life. The teachers don't just educate — they mentor and inspire.",
-    initial: "Y",
-  },
-  {
-    name: "Sister Mariam S.",
-    role: "Parent",
-    text: "The sense of community and the dedication of the faculty is extraordinary. My daughter looks forward to school every single day.",
-    initial: "M",
-  },
-];
-
-const EVENTS = [
-  { month: "MAR", day: "15", title: "Annual Quran Recitation Competition", time: "9:00 AM" },
-  { month: "APR", day: "02", title: "Open Day & Admissions Fair", time: "10:00 AM" },
-  { month: "APR", day: "20", title: "Islamic History Symposium", time: "2:00 PM" },
-  { month: "MAY", day: "10", title: "Hifz Graduation Ceremony", time: "6:00 PM" },
-];
+import React, { useState, useEffect, useRef } from "react";
+import { NAV_LINKS, PROGRAMS, STATS, EVENTS, TESTIMONIALS } from "./uitls/data";
 
 function useInView(threshold = 0.15) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold });
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) setInView(true);
+      },
+      { threshold }
+    );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
@@ -116,7 +46,13 @@ export default function MaktabImamia() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "'Crimson Text', Georgia, serif", background: "#f8f5ef", color: "#1a1a2e" }}>
+    <div
+      style={{
+        fontFamily: "'Crimson Text', Georgia, serif",
+        background: "#f8f5ef",
+        color: "#1a1a2e",
+      }}
+    >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -160,7 +96,11 @@ export default function MaktabImamia() {
       {/* NAVBAR */}
       <nav
         style={{
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 100,
           background: scrolled ? "rgba(10,20,50,0.97)" : "transparent",
           backdropFilter: scrolled ? "blur(12px)" : "none",
           borderBottom: scrolled ? "1px solid rgba(201,162,39,0.3)" : "none",
@@ -168,111 +108,464 @@ export default function MaktabImamia() {
           padding: "0 2rem",
         }}
       >
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <img src="/mnt/user-data/uploads/Gemini_Generated_Image_xi3el1xi3el1xi3e.png" alt="Logo" style={{ width: 48, height: 48, borderRadius: "50%", objectFit: "cover" }} />
+        <div
+          style={{
+            maxWidth: 1200,
+            margin: "0 auto",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            height: 72,
+          }}
+        >
+          <div
+            style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
+          >
+            <img
+              src="/mnt/user-data/uploads/Gemini_Generated_Image_xi3el1xi3el1xi3e.png"
+              alt="Logo"
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: "50%",
+                objectFit: "cover",
+              }}
+            />
             <div>
-              <div className="cinzel" style={{ color: "#c9a227", fontSize: "0.85rem", fontWeight: 700, letterSpacing: "0.12em", lineHeight: 1.2 }}>MAKTAB IMAMIA</div>
-              <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.65rem", letterSpacing: "0.15em" }}>JAMAUTIYA SADAT</div>
+              <div
+                className="cinzel"
+                style={{
+                  color: "#c9a227",
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  lineHeight: 1.2,
+                }}
+              >
+                MAKTAB IMAMIA
+              </div>
+              <div
+                style={{
+                  color: "rgba(255,255,255,0.6)",
+                  fontSize: "0.65rem",
+                  letterSpacing: "0.15em",
+                }}
+              >
+                JAMAUTIYA SADAT
+              </div>
             </div>
           </div>
-          <div style={{ display: "flex", gap: "2rem", alignItems: "center" }} className="hidden-mobile">
-            {NAV_LINKS.map(l => (
-              <span key={l} className={`nav-link cinzel ${activeNav === l ? "active" : ""}`}
-                style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.75rem", letterSpacing: "0.1em", fontWeight: 600 }}
+          <div
+            style={{ display: "flex", gap: "2rem", alignItems: "center" }}
+            className="hidden-mobile"
+          >
+            {NAV_LINKS.map((l) => (
+              <span
+                key={l}
+                className={`nav-link cinzel ${activeNav === l ? "active" : ""}`}
+                style={{
+                  color: "rgba(255,255,255,0.85)",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.1em",
+                  fontWeight: 600,
+                }}
                 onClick={() => setActiveNav(l)}
-              >{l}</span>
+              >
+                {l}
+              </span>
             ))}
           </div>
-          <button className="btn-gold cinzel" style={{ padding: "0.5rem 1.25rem", fontSize: "0.7rem", letterSpacing: "0.1em", borderRadius: 2 }}>
+          <button
+            className="btn-gold cinzel"
+            style={{
+              padding: "0.5rem 1.25rem",
+              fontSize: "0.7rem",
+              letterSpacing: "0.1em",
+              borderRadius: 2,
+            }}
+          >
             ENROLL NOW
           </button>
         </div>
       </nav>
 
       {/* HERO */}
-      <section style={{
-        minHeight: "100vh", position: "relative", display: "flex", alignItems: "center", justifyContent: "center",
-        background: "linear-gradient(160deg, #070e24 0%, #0d1b3e 50%, #0a2340 100%)",
-        overflow: "hidden",
-      }}>
+      <section
+        style={{
+          minHeight: "100vh",
+          position: "relative",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background:
+            "linear-gradient(160deg, #070e24 0%, #0d1b3e 50%, #0a2340 100%)",
+          overflow: "hidden",
+        }}
+      >
         {/* Background arabesque */}
-        <div className="arabic-pattern" style={{ position: "absolute", inset: 0 }} />
+        <div
+          className="arabic-pattern"
+          style={{ position: "absolute", inset: 0 }}
+        />
         {/* Glow orbs */}
-        <div style={{ position: "absolute", top: "20%", left: "10%", width: 400, height: 400, background: "radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%)", borderRadius: "50%", pointerEvents: "none" }} />
-        <div style={{ position: "absolute", bottom: "10%", right: "5%", width: 500, height: 500, background: "radial-gradient(circle, rgba(13,50,100,0.5) 0%, transparent 70%)", borderRadius: "50%", pointerEvents: "none" }} />
+        <div
+          style={{
+            position: "absolute",
+            top: "20%",
+            left: "10%",
+            width: 400,
+            height: 400,
+            background:
+              "radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%)",
+            borderRadius: "50%",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            bottom: "10%",
+            right: "5%",
+            width: 500,
+            height: 500,
+            background:
+              "radial-gradient(circle, rgba(13,50,100,0.5) 0%, transparent 70%)",
+            borderRadius: "50%",
+            pointerEvents: "none",
+          }}
+        />
         {/* Crescent */}
-        <div className="crescent" style={{ position: "absolute", top: "8%", right: "8%", fontSize: "5rem", color: "#c9a227", opacity: 0.4 }}>☽</div>
-        <div className="crescent" style={{ position: "absolute", bottom: "15%", left: "5%", fontSize: "3rem", color: "#c9a227", opacity: 0.2, animationDelay: "1.5s" }}>☽</div>
+        <div
+          className="crescent"
+          style={{
+            position: "absolute",
+            top: "8%",
+            right: "8%",
+            fontSize: "5rem",
+            color: "#c9a227",
+            opacity: 0.4,
+          }}
+        >
+          ☽
+        </div>
+        <div
+          className="crescent"
+          style={{
+            position: "absolute",
+            bottom: "15%",
+            left: "5%",
+            fontSize: "3rem",
+            color: "#c9a227",
+            opacity: 0.2,
+            animationDelay: "1.5s",
+          }}
+        >
+          ☽
+        </div>
 
-        <div style={{ textAlign: "center", padding: "0 2rem", maxWidth: 900, zIndex: 2 }}>
-          <div className="hero-sub" style={{ color: "#c9a227", fontSize: "0.8rem", letterSpacing: "0.3em", marginBottom: "1.5rem", fontFamily: "Cinzel, serif", fontWeight: 600 }}>
+        <div
+          style={{
+            textAlign: "center",
+            padding: "0 2rem",
+            maxWidth: 900,
+            zIndex: 2,
+          }}
+        >
+          <div
+            className="hero-sub"
+            style={{
+              color: "#c9a227",
+              fontSize: "0.8rem",
+              letterSpacing: "0.3em",
+              marginBottom: "1.5rem",
+              fontFamily: "Cinzel, serif",
+              fontWeight: 600,
+            }}
+          >
             ✦ KNOWLEDGE · FAITH · ETHICS ✦
           </div>
-          <h1 className="hero-title cinzel" style={{ fontSize: "clamp(2.5rem, 7vw, 5.5rem)", color: "white", fontWeight: 900, lineHeight: 1.1, marginBottom: "1.5rem", textShadow: "0 2px 30px rgba(0,0,0,0.5)" }}>
-            MAKTAB<br /><span style={{ color: "#c9a227" }}>IMAMIA</span>
+          <h1
+            className="hero-title cinzel"
+            style={{
+              fontSize: "clamp(2.5rem, 7vw, 5.5rem)",
+              color: "white",
+              fontWeight: 900,
+              lineHeight: 1.1,
+              marginBottom: "1.5rem",
+              textShadow: "0 2px 30px rgba(0,0,0,0.5)",
+            }}
+          >
+            MAKTAB
+            <br />
+            <span style={{ color: "#c9a227" }}>IMAMIA</span>
           </h1>
-          <div className="hero-sub" style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", letterSpacing: "0.25em", fontFamily: "Cinzel, serif", marginBottom: "1.5rem" }}>
+          <div
+            className="hero-sub"
+            style={{
+              color: "rgba(255,255,255,0.5)",
+              fontSize: "0.9rem",
+              letterSpacing: "0.25em",
+              fontFamily: "Cinzel, serif",
+              marginBottom: "1.5rem",
+            }}
+          >
             JAMAUTIYA SADAT
           </div>
-          <p className="hero-sub" style={{ color: "rgba(255,255,255,0.7)", fontSize: "clamp(1rem, 2vw, 1.25rem)", lineHeight: 1.8, maxWidth: 650, margin: "0 auto 3rem", fontStyle: "italic" }}>
-            A sanctuary of learning where the timeless wisdom of Islam meets the pursuit of academic excellence — nurturing scholars, believers, and leaders of tomorrow.
+          <p
+            className="hero-sub"
+            style={{
+              color: "rgba(255,255,255,0.7)",
+              fontSize: "clamp(1rem, 2vw, 1.25rem)",
+              lineHeight: 1.8,
+              maxWidth: 650,
+              margin: "0 auto 3rem",
+              fontStyle: "italic",
+            }}
+          >
+            A sanctuary of learning where the timeless wisdom of Islam meets the
+            pursuit of academic excellence — nurturing scholars, believers, and
+            leaders of tomorrow.
           </p>
-          <div className="hero-buttons" style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <button className="btn-gold" style={{ padding: "0.9rem 2.5rem", fontSize: "0.8rem", letterSpacing: "0.12em", borderRadius: 2 }}>
+          <div
+            className="hero-buttons"
+            style={{
+              display: "flex",
+              gap: "1rem",
+              justifyContent: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <button
+              className="btn-gold"
+              style={{
+                padding: "0.9rem 2.5rem",
+                fontSize: "0.8rem",
+                letterSpacing: "0.12em",
+                borderRadius: 2,
+              }}
+            >
               BEGIN YOUR JOURNEY
             </button>
-            <button className="btn-outline" style={{ padding: "0.9rem 2.5rem", fontSize: "0.8rem", letterSpacing: "0.12em", borderRadius: 2 }}>
+            <button
+              className="btn-outline"
+              style={{
+                padding: "0.9rem 2.5rem",
+                fontSize: "0.8rem",
+                letterSpacing: "0.12em",
+                borderRadius: 2,
+              }}
+            >
               EXPLORE PROGRAMS
             </button>
           </div>
         </div>
 
         {/* Decorative bottom border */}
-        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 3, background: "linear-gradient(90deg, transparent, #c9a227, transparent)" }} />
-        <div style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", color: "#c9a227", opacity: 0.5, fontSize: "1.5rem", paddingBottom: "1rem" }}>⌄</div>
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 3,
+            background:
+              "linear-gradient(90deg, transparent, #c9a227, transparent)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: "50%",
+            transform: "translateX(-50%)",
+            color: "#c9a227",
+            opacity: 0.5,
+            fontSize: "1.5rem",
+            paddingBottom: "1rem",
+          }}
+        >
+          ⌄
+        </div>
       </section>
 
       {/* STATS BAND */}
       <section style={{ background: "#0d1b3e", padding: "3rem 2rem" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "2rem" }}>
+        <div
+          style={{
+            maxWidth: 1000,
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+            gap: "2rem",
+          }}
+        >
           {STATS.map((s, i) => (
-            <AnimatedSection key={s.label} delay={i * 0.1} className="stat-item">
-              <div className="cinzel" style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "#c9a227", fontWeight: 900, lineHeight: 1 }}>{s.value}</div>
-              <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.8rem", letterSpacing: "0.1em", marginTop: "0.5rem", fontFamily: "Cinzel, serif" }}>{s.label}</div>
+            <AnimatedSection
+              key={s.label}
+              delay={i * 0.1}
+              className="stat-item"
+            >
+              <div
+                className="cinzel"
+                style={{
+                  fontSize: "clamp(2rem, 4vw, 3rem)",
+                  color: "#c9a227",
+                  fontWeight: 900,
+                  lineHeight: 1,
+                }}
+              >
+                {s.value}
+              </div>
+              <div
+                style={{
+                  color: "rgba(255,255,255,0.6)",
+                  fontSize: "0.8rem",
+                  letterSpacing: "0.1em",
+                  marginTop: "0.5rem",
+                  fontFamily: "Cinzel, serif",
+                }}
+              >
+                {s.label}
+              </div>
             </AnimatedSection>
           ))}
         </div>
       </section>
 
       {/* ABOUT */}
-      <section style={{ padding: "7rem 2rem", background: "#f8f5ef", position: "relative", overflow: "hidden" }}>
-        <div className="arabic-pattern" style={{ position: "absolute", inset: 0, opacity: 0.5 }} />
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center", position: "relative", zIndex: 1 }}>
+      <section
+        style={{
+          padding: "7rem 2rem",
+          background: "#f8f5ef",
+          position: "relative",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          className="arabic-pattern"
+          style={{ position: "absolute", inset: 0, opacity: 0.5 }}
+        />
+        <div
+          style={{
+            maxWidth: 1100,
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "5rem",
+            alignItems: "center",
+            position: "relative",
+            zIndex: 1,
+          }}
+        >
           <AnimatedSection>
             <div style={{ position: "relative" }}>
-              <div style={{ position: "absolute", top: -20, left: -20, width: "100%", height: "100%", border: "2px solid rgba(201,162,39,0.3)", borderRadius: 4, zIndex: 0 }} />
-              <img src="/mnt/user-data/uploads/Gemini_Generated_Image_xi3el1xi3el1xi3e.png" alt="School Logo" style={{ width: "100%", maxWidth: 380, display: "block", position: "relative", zIndex: 1, filter: "drop-shadow(0 20px 50px rgba(13,27,62,0.2))" }} />
+              <div
+                style={{
+                  position: "absolute",
+                  top: -20,
+                  left: -20,
+                  width: "100%",
+                  height: "100%",
+                  border: "2px solid rgba(201,162,39,0.3)",
+                  borderRadius: 4,
+                  zIndex: 0,
+                }}
+              />
+              <img
+                src="/mnt/user-data/uploads/Gemini_Generated_Image_xi3el1xi3el1xi3e.png"
+                alt="School Logo"
+                style={{
+                  width: "100%",
+                  maxWidth: 380,
+                  display: "block",
+                  position: "relative",
+                  zIndex: 1,
+                  filter: "drop-shadow(0 20px 50px rgba(13,27,62,0.2))",
+                }}
+              />
             </div>
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
-            <div className="cinzel gold-text" style={{ fontSize: "0.75rem", letterSpacing: "0.25em", marginBottom: "1rem" }}>✦ OUR HERITAGE ✦</div>
-            <h2 className="cinzel" style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#0d1b3e", fontWeight: 900, lineHeight: 1.2, marginBottom: "1.5rem" }}>
-              Rooted in Faith,<br /><span style={{ color: "#c9a227" }}>Reaching for Excellence</span>
+            <div
+              className="cinzel gold-text"
+              style={{
+                fontSize: "0.75rem",
+                letterSpacing: "0.25em",
+                marginBottom: "1rem",
+              }}
+            >
+              ✦ OUR HERITAGE ✦
+            </div>
+            <h2
+              className="cinzel"
+              style={{
+                fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
+                color: "#0d1b3e",
+                fontWeight: 900,
+                lineHeight: 1.2,
+                marginBottom: "1.5rem",
+              }}
+            >
+              Rooted in Faith,
+              <br />
+              <span style={{ color: "#c9a227" }}>Reaching for Excellence</span>
             </h2>
-            <p style={{ color: "#444", lineHeight: 1.9, fontSize: "1.05rem", marginBottom: "1.25rem" }}>
-              For over two decades, Maktab Imamia — Jamautiya Sadat has stood as a beacon of Islamic education, weaving together the sacred threads of Quranic knowledge, authentic scholarship, and character formation.
+            <p
+              style={{
+                color: "#444",
+                lineHeight: 1.9,
+                fontSize: "1.05rem",
+                marginBottom: "1.25rem",
+              }}
+            >
+              For over two decades, Maktab Imamia — Jamautiya Sadat has stood as
+              a beacon of Islamic education, weaving together the sacred threads
+              of Quranic knowledge, authentic scholarship, and character
+              formation.
             </p>
-            <p style={{ color: "#444", lineHeight: 1.9, fontSize: "1.05rem", marginBottom: "2rem" }}>
-              Our philosophy is simple yet profound: every student carries an innate light. Our role is to kindle it through the illumination of knowledge, the warmth of faith, and the strength of ethics.
+            <p
+              style={{
+                color: "#444",
+                lineHeight: 1.9,
+                fontSize: "1.05rem",
+                marginBottom: "2rem",
+              }}
+            >
+              Our philosophy is simple yet profound: every student carries an
+              innate light. Our role is to kindle it through the illumination of
+              knowledge, the warmth of faith, and the strength of ethics.
             </p>
             <div style={{ display: "flex", gap: "2rem" }}>
-              {["Knowledge", "Faith", "Ethics"].map(v => (
+              {["Knowledge", "Faith", "Ethics"].map((v) => (
                 <div key={v} style={{ textAlign: "center" }}>
-                  <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#0d1b3e", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 0.5rem", border: "2px solid #c9a227" }}>
-                    <span style={{ color: "#c9a227", fontSize: "1.2rem" }}>{v === "Knowledge" ? "📖" : v === "Faith" ? "☪️" : "⚖️"}</span>
+                  <div
+                    style={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: "50%",
+                      background: "#0d1b3e",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      margin: "0 auto 0.5rem",
+                      border: "2px solid #c9a227",
+                    }}
+                  >
+                    <span style={{ color: "#c9a227", fontSize: "1.2rem" }}>
+                      {v === "Knowledge" ? "📖" : v === "Faith" ? "☪️" : "⚖️"}
+                    </span>
                   </div>
-                  <div className="cinzel" style={{ fontSize: "0.7rem", color: "#0d1b3e", letterSpacing: "0.1em", fontWeight: 700 }}>{v.toUpperCase()}</div>
+                  <div
+                    className="cinzel"
+                    style={{
+                      fontSize: "0.7rem",
+                      color: "#0d1b3e",
+                      letterSpacing: "0.1em",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {v.toUpperCase()}
+                  </div>
                 </div>
               ))}
             </div>
@@ -281,25 +574,110 @@ export default function MaktabImamia() {
       </section>
 
       {/* PROGRAMS */}
-      <section style={{ padding: "7rem 2rem", background: "#0d1b3e", position: "relative", overflow: "hidden" }}>
-        <div className="arabic-pattern" style={{ position: "absolute", inset: 0 }} />
-        <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
-          <AnimatedSection style={{ textAlign: "center", marginBottom: "4rem" }}>
-            <div className="cinzel gold-text" style={{ fontSize: "0.75rem", letterSpacing: "0.25em", marginBottom: "1rem" }}>✦ ACADEMIC OFFERINGS ✦</div>
-            <h2 className="cinzel" style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "white", fontWeight: 900 }}>
+      <section
+        style={{
+          padding: "7rem 2rem",
+          background: "#0d1b3e",
+          position: "relative",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          className="arabic-pattern"
+          style={{ position: "absolute", inset: 0 }}
+        />
+        <div
+          style={{
+            maxWidth: 1100,
+            margin: "0 auto",
+            position: "relative",
+            zIndex: 1,
+          }}
+        >
+          <AnimatedSection
+            style={{ textAlign: "center", marginBottom: "4rem" }}
+          >
+            <div
+              className="cinzel gold-text"
+              style={{
+                fontSize: "0.75rem",
+                letterSpacing: "0.25em",
+                marginBottom: "1rem",
+              }}
+            >
+              ✦ ACADEMIC OFFERINGS ✦
+            </div>
+            <h2
+              className="cinzel"
+              style={{
+                fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
+                color: "white",
+                fontWeight: 900,
+              }}
+            >
               Our <span style={{ color: "#c9a227" }}>Programs</span>
             </h2>
-            <div style={{ width: 60, height: 2, background: "#c9a227", margin: "1.5rem auto 0" }} />
+            <div
+              style={{
+                width: 60,
+                height: 2,
+                background: "#c9a227",
+                margin: "1.5rem auto 0",
+              }}
+            />
           </AnimatedSection>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.5rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: "1.5rem",
+            }}
+          >
             {PROGRAMS.map((p, i) => (
               <AnimatedSection key={p.title} delay={i * 0.1}>
-                <div className="program-card" style={{ padding: "2rem", borderRadius: 4 }}>
+                <div
+                  className="program-card"
+                  style={{ padding: "2rem", borderRadius: 4 }}
+                >
                   <div className="card-content">
-                    <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{p.icon}</div>
-                    <h3 className="cinzel" style={{ fontSize: "1rem", color: "#0d1b3e", fontWeight: 700, marginBottom: "0.75rem", letterSpacing: "0.05em" }}>{p.title}</h3>
-                    <p style={{ color: "#666", lineHeight: 1.7, fontSize: "0.95rem", marginBottom: "1.25rem" }}>{p.desc}</p>
-                    <span className="card-level" style={{ display: "inline-block", padding: "0.25rem 0.75rem", background: "rgba(13,27,62,0.08)", color: "#0d1b3e", borderRadius: 2, fontSize: "0.7rem", fontFamily: "Cinzel, serif", letterSpacing: "0.08em" }}>
+                    <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>
+                      {p.icon}
+                    </div>
+                    <h3
+                      className="cinzel"
+                      style={{
+                        fontSize: "1rem",
+                        color: "#0d1b3e",
+                        fontWeight: 700,
+                        marginBottom: "0.75rem",
+                        letterSpacing: "0.05em",
+                      }}
+                    >
+                      {p.title}
+                    </h3>
+                    <p
+                      style={{
+                        color: "#666",
+                        lineHeight: 1.7,
+                        fontSize: "0.95rem",
+                        marginBottom: "1.25rem",
+                      }}
+                    >
+                      {p.desc}
+                    </p>
+                    <span
+                      className="card-level"
+                      style={{
+                        display: "inline-block",
+                        padding: "0.25rem 0.75rem",
+                        background: "rgba(13,27,62,0.08)",
+                        color: "#0d1b3e",
+                        borderRadius: 2,
+                        fontSize: "0.7rem",
+                        fontFamily: "Cinzel, serif",
+                        letterSpacing: "0.08em",
+                      }}
+                    >
                       {p.level}
                     </span>
                   </div>
@@ -313,26 +691,118 @@ export default function MaktabImamia() {
       {/* TESTIMONIALS */}
       <section style={{ padding: "7rem 2rem", background: "#f8f5ef" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <AnimatedSection style={{ textAlign: "center", marginBottom: "4rem" }}>
-            <div className="cinzel gold-text" style={{ fontSize: "0.75rem", letterSpacing: "0.25em", marginBottom: "1rem" }}>✦ VOICES OF OUR COMMUNITY ✦</div>
-            <h2 className="cinzel" style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#0d1b3e", fontWeight: 900 }}>
+          <AnimatedSection
+            style={{ textAlign: "center", marginBottom: "4rem" }}
+          >
+            <div
+              className="cinzel gold-text"
+              style={{
+                fontSize: "0.75rem",
+                letterSpacing: "0.25em",
+                marginBottom: "1rem",
+              }}
+            >
+              ✦ VOICES OF OUR COMMUNITY ✦
+            </div>
+            <h2
+              className="cinzel"
+              style={{
+                fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
+                color: "#0d1b3e",
+                fontWeight: 900,
+              }}
+            >
               What Our <span style={{ color: "#c9a227" }}>Community Says</span>
             </h2>
-            <div style={{ width: 60, height: 2, background: "#c9a227", margin: "1.5rem auto 0" }} />
+            <div
+              style={{
+                width: 60,
+                height: 2,
+                background: "#c9a227",
+                margin: "1.5rem auto 0",
+              }}
+            />
           </AnimatedSection>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: "2rem",
+            }}
+          >
             {TESTIMONIALS.map((t, i) => (
               <AnimatedSection key={t.name} delay={i * 0.15}>
-                <div className="testimonial-card" style={{ padding: "2rem", borderRadius: 4 }}>
-                  <div style={{ fontSize: "3rem", color: "#c9a227", lineHeight: 1, marginBottom: "1rem", fontFamily: "Georgia, serif" }}>"</div>
-                  <p style={{ color: "#555", lineHeight: 1.8, fontStyle: "italic", fontSize: "1rem", marginBottom: "1.5rem" }}>{t.text}</p>
-                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                    <div style={{ width: 44, height: 44, borderRadius: "50%", background: "#0d1b3e", display: "flex", alignItems: "center", justifyContent: "center", color: "#c9a227", fontFamily: "Cinzel, serif", fontWeight: 700, fontSize: "1.1rem" }}>
+                <div
+                  className="testimonial-card"
+                  style={{ padding: "2rem", borderRadius: 4 }}
+                >
+                  <div
+                    style={{
+                      fontSize: "3rem",
+                      color: "#c9a227",
+                      lineHeight: 1,
+                      marginBottom: "1rem",
+                      fontFamily: "Georgia, serif",
+                    }}
+                  >
+                    "
+                  </div>
+                  <p
+                    style={{
+                      color: "#555",
+                      lineHeight: 1.8,
+                      fontStyle: "italic",
+                      fontSize: "1rem",
+                      marginBottom: "1.5rem",
+                    }}
+                  >
+                    {t.text}
+                  </p>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "1rem",
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: "50%",
+                        background: "#0d1b3e",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#c9a227",
+                        fontFamily: "Cinzel, serif",
+                        fontWeight: 700,
+                        fontSize: "1.1rem",
+                      }}
+                    >
                       {t.initial}
                     </div>
                     <div>
-                      <div className="cinzel" style={{ fontWeight: 700, color: "#0d1b3e", fontSize: "0.85rem" }}>{t.name}</div>
-                      <div style={{ color: "#c9a227", fontSize: "0.75rem", fontFamily: "Cinzel, serif", letterSpacing: "0.1em" }}>{t.role}</div>
+                      <div
+                        className="cinzel"
+                        style={{
+                          fontWeight: 700,
+                          color: "#0d1b3e",
+                          fontSize: "0.85rem",
+                        }}
+                      >
+                        {t.name}
+                      </div>
+                      <div
+                        style={{
+                          color: "#c9a227",
+                          fontSize: "0.75rem",
+                          fontFamily: "Cinzel, serif",
+                          letterSpacing: "0.1em",
+                        }}
+                      >
+                        {t.role}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -345,27 +815,111 @@ export default function MaktabImamia() {
       {/* UPCOMING EVENTS */}
       <section style={{ padding: "7rem 2rem", background: "#0d1b3e" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
-          <AnimatedSection style={{ textAlign: "center", marginBottom: "4rem" }}>
-            <div className="cinzel gold-text" style={{ fontSize: "0.75rem", letterSpacing: "0.25em", marginBottom: "1rem" }}>✦ UPCOMING ✦</div>
-            <h2 className="cinzel" style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "white", fontWeight: 900 }}>
+          <AnimatedSection
+            style={{ textAlign: "center", marginBottom: "4rem" }}
+          >
+            <div
+              className="cinzel gold-text"
+              style={{
+                fontSize: "0.75rem",
+                letterSpacing: "0.25em",
+                marginBottom: "1rem",
+              }}
+            >
+              ✦ UPCOMING ✦
+            </div>
+            <h2
+              className="cinzel"
+              style={{
+                fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
+                color: "white",
+                fontWeight: 900,
+              }}
+            >
               School <span style={{ color: "#c9a227" }}>Events</span>
             </h2>
-            <div style={{ width: 60, height: 2, background: "#c9a227", margin: "1.5rem auto 0" }} />
+            <div
+              style={{
+                width: 60,
+                height: 2,
+                background: "#c9a227",
+                margin: "1.5rem auto 0",
+              }}
+            />
           </AnimatedSection>
           <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
             {EVENTS.map((e, i) => (
               <AnimatedSection key={e.title} delay={i * 0.1}>
-                <div className="event-card" style={{ display: "flex", alignItems: "center", gap: "2rem", padding: "1.5rem 0.5rem", transition: "all 0.2s" }}>
+                <div
+                  className="event-card"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "2rem",
+                    padding: "1.5rem 0.5rem",
+                    transition: "all 0.2s",
+                  }}
+                >
                   <div style={{ textAlign: "center", minWidth: 60 }}>
-                    <div className="cinzel" style={{ color: "#c9a227", fontSize: "0.7rem", letterSpacing: "0.15em" }}>{e.month}</div>
-                    <div className="cinzel" style={{ color: "white", fontSize: "2rem", fontWeight: 900, lineHeight: 1 }}>{e.day}</div>
+                    <div
+                      className="cinzel"
+                      style={{
+                        color: "#c9a227",
+                        fontSize: "0.7rem",
+                        letterSpacing: "0.15em",
+                      }}
+                    >
+                      {e.month}
+                    </div>
+                    <div
+                      className="cinzel"
+                      style={{
+                        color: "white",
+                        fontSize: "2rem",
+                        fontWeight: 900,
+                        lineHeight: 1,
+                      }}
+                    >
+                      {e.day}
+                    </div>
                   </div>
-                  <div style={{ width: 1, height: 50, background: "rgba(201,162,39,0.3)" }} />
+                  <div
+                    style={{
+                      width: 1,
+                      height: 50,
+                      background: "rgba(201,162,39,0.3)",
+                    }}
+                  />
                   <div style={{ flex: 1 }}>
-                    <div className="cinzel" style={{ color: "white", fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.25rem" }}>{e.title}</div>
-                    <div style={{ color: "#c9a227", fontSize: "0.8rem", fontFamily: "Cinzel, serif" }}>{e.time}</div>
+                    <div
+                      className="cinzel"
+                      style={{
+                        color: "white",
+                        fontWeight: 700,
+                        fontSize: "0.95rem",
+                        marginBottom: "0.25rem",
+                      }}
+                    >
+                      {e.title}
+                    </div>
+                    <div
+                      style={{
+                        color: "#c9a227",
+                        fontSize: "0.8rem",
+                        fontFamily: "Cinzel, serif",
+                      }}
+                    >
+                      {e.time}
+                    </div>
                   </div>
-                  <div style={{ color: "rgba(201,162,39,0.4)", fontSize: "1.2rem" }}>→</div>
+                  <div
+                    style={{
+                      color: "rgba(201,162,39,0.4)",
+                      fontSize: "1.2rem",
+                    }}
+                  >
+                    →
+                  </div>
                 </div>
               </AnimatedSection>
             ))}
@@ -374,24 +928,95 @@ export default function MaktabImamia() {
       </section>
 
       {/* ADMISSIONS CTA */}
-      <section style={{ padding: "7rem 2rem", background: "linear-gradient(135deg, #f8f5ef 0%, #ede8dc 100%)", position: "relative", overflow: "hidden" }}>
-        <div className="arabic-pattern" style={{ position: "absolute", inset: 0 }} />
-        <AnimatedSection style={{ textAlign: "center", position: "relative", zIndex: 1 }}>
+      <section
+        style={{
+          padding: "7rem 2rem",
+          background: "linear-gradient(135deg, #f8f5ef 0%, #ede8dc 100%)",
+          position: "relative",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          className="arabic-pattern"
+          style={{ position: "absolute", inset: 0 }}
+        />
+        <AnimatedSection
+          style={{ textAlign: "center", position: "relative", zIndex: 1 }}
+        >
           <div style={{ maxWidth: 600, margin: "0 auto" }}>
-            <div className="cinzel gold-text" style={{ fontSize: "0.75rem", letterSpacing: "0.25em", marginBottom: "1rem" }}>✦ ADMISSIONS OPEN ✦</div>
-            <h2 className="cinzel" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", color: "#0d1b3e", fontWeight: 900, lineHeight: 1.2, marginBottom: "1.5rem" }}>
-              Begin a Journey of<br /><span style={{ color: "#c9a227" }}>Lifelong Learning</span>
+            <div
+              className="cinzel gold-text"
+              style={{
+                fontSize: "0.75rem",
+                letterSpacing: "0.25em",
+                marginBottom: "1rem",
+              }}
+            >
+              ✦ ADMISSIONS OPEN ✦
+            </div>
+            <h2
+              className="cinzel"
+              style={{
+                fontSize: "clamp(2rem, 4vw, 3.2rem)",
+                color: "#0d1b3e",
+                fontWeight: 900,
+                lineHeight: 1.2,
+                marginBottom: "1.5rem",
+              }}
+            >
+              Begin a Journey of
+              <br />
+              <span style={{ color: "#c9a227" }}>Lifelong Learning</span>
             </h2>
-            <p style={{ color: "#666", lineHeight: 1.8, fontSize: "1.05rem", marginBottom: "2.5rem" }}>
-              Enroll your child in an environment where every lesson is an act of worship and every graduate carries the light of knowledge into the world.
+            <p
+              style={{
+                color: "#666",
+                lineHeight: 1.8,
+                fontSize: "1.05rem",
+                marginBottom: "2.5rem",
+              }}
+            >
+              Enroll your child in an environment where every lesson is an act
+              of worship and every graduate carries the light of knowledge into
+              the world.
             </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <button className="btn-gold" style={{ padding: "1rem 2.5rem", fontSize: "0.8rem", letterSpacing: "0.12em", borderRadius: 2 }}>
+            <div
+              style={{
+                display: "flex",
+                gap: "1rem",
+                justifyContent: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              <button
+                className="btn-gold"
+                style={{
+                  padding: "1rem 2.5rem",
+                  fontSize: "0.8rem",
+                  letterSpacing: "0.12em",
+                  borderRadius: 2,
+                }}
+              >
                 APPLY FOR ADMISSION
               </button>
-              <button className="btn-outline" style={{ padding: "1rem 2.5rem", fontSize: "0.8rem", letterSpacing: "0.12em", borderRadius: 2, borderColor: "#0d1b3e", color: "#0d1b3e" }}
-                onMouseEnter={e => { e.target.style.background = "#0d1b3e"; e.target.style.color = "white"; }}
-                onMouseLeave={e => { e.target.style.background = "transparent"; e.target.style.color = "#0d1b3e"; }}
+              <button
+                className="btn-outline"
+                style={{
+                  padding: "1rem 2.5rem",
+                  fontSize: "0.8rem",
+                  letterSpacing: "0.12em",
+                  borderRadius: 2,
+                  borderColor: "#0d1b3e",
+                  color: "#0d1b3e",
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.background = "#0d1b3e";
+                  e.target.style.color = "white";
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.background = "transparent";
+                  e.target.style.color = "#0d1b3e";
+                }}
               >
                 DOWNLOAD PROSPECTUS
               </button>
@@ -401,58 +1026,204 @@ export default function MaktabImamia() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background: "#070e24", padding: "4rem 2rem 2rem", borderTop: "1px solid rgba(201,162,39,0.2)" }}>
+      <footer
+        style={{
+          background: "#070e24",
+          padding: "4rem 2rem 2rem",
+          borderTop: "1px solid rgba(201,162,39,0.2)",
+        }}
+      >
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "3rem", marginBottom: "3rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "3rem",
+              marginBottom: "3rem",
+            }}
+          >
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
-                <img src="/mnt/user-data/uploads/Gemini_Generated_Image_xi3el1xi3el1xi3e.png" alt="Logo" style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover" }} />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.75rem",
+                  marginBottom: "1rem",
+                }}
+              >
+                <img
+                  src="/mnt/user-data/uploads/Gemini_Generated_Image_xi3el1xi3el1xi3e.png"
+                  alt="Logo"
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                  }}
+                />
                 <div>
-                  <div className="cinzel" style={{ color: "#c9a227", fontSize: "0.8rem", fontWeight: 700 }}>MAKTAB IMAMIA</div>
-                  <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6rem", letterSpacing: "0.15em" }}>JAMAUTIYA SADAT</div>
+                  <div
+                    className="cinzel"
+                    style={{
+                      color: "#c9a227",
+                      fontSize: "0.8rem",
+                      fontWeight: 700,
+                    }}
+                  >
+                    MAKTAB IMAMIA
+                  </div>
+                  <div
+                    style={{
+                      color: "rgba(255,255,255,0.4)",
+                      fontSize: "0.6rem",
+                      letterSpacing: "0.15em",
+                    }}
+                  >
+                    JAMAUTIYA SADAT
+                  </div>
                 </div>
               </div>
-              <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-                Nurturing minds, purifying hearts, and building a better Ummah — one student at a time.
+              <p
+                style={{
+                  color: "rgba(255,255,255,0.5)",
+                  fontSize: "0.9rem",
+                  lineHeight: 1.7,
+                }}
+              >
+                Nurturing minds, purifying hearts, and building a better Ummah —
+                one student at a time.
               </p>
             </div>
             <div>
-              <div className="cinzel" style={{ color: "#c9a227", fontSize: "0.75rem", letterSpacing: "0.2em", marginBottom: "1.25rem" }}>QUICK LINKS</div>
-              {NAV_LINKS.map(l => (
-                <div key={l} style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", marginBottom: "0.6rem", cursor: "pointer", transition: "color 0.2s" }}
-                  onMouseEnter={e => e.target.style.color = "#c9a227"} onMouseLeave={e => e.target.style.color = "rgba(255,255,255,0.5)"}
-                >{l}</div>
+              <div
+                className="cinzel"
+                style={{
+                  color: "#c9a227",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.2em",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                QUICK LINKS
+              </div>
+              {NAV_LINKS.map((l) => (
+                <div
+                  key={l}
+                  style={{
+                    color: "rgba(255,255,255,0.5)",
+                    fontSize: "0.9rem",
+                    marginBottom: "0.6rem",
+                    cursor: "pointer",
+                    transition: "color 0.2s",
+                  }}
+                  onMouseEnter={(e) => (e.target.style.color = "#c9a227")}
+                  onMouseLeave={(e) =>
+                    (e.target.style.color = "rgba(255,255,255,0.5)")
+                  }
+                >
+                  {l}
+                </div>
               ))}
             </div>
             <div>
-              <div className="cinzel" style={{ color: "#c9a227", fontSize: "0.75rem", letterSpacing: "0.2em", marginBottom: "1.25rem" }}>CONTACT US</div>
+              <div
+                className="cinzel"
+                style={{
+                  color: "#c9a227",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.2em",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                CONTACT US
+              </div>
               {[
                 { icon: "📍", text: "Jamautiya Sadat Premises" },
                 { icon: "📞", text: "+27 000 000 0000" },
                 { icon: "✉️", text: "info@maktabimamia.ac" },
                 { icon: "🕐", text: "Mon–Fri: 7:30AM – 3:30PM" },
-              ].map(c => (
-                <div key={c.text} style={{ display: "flex", gap: "0.75rem", color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", marginBottom: "0.75rem", alignItems: "flex-start" }}>
-                  <span>{c.icon}</span><span>{c.text}</span>
+              ].map((c) => (
+                <div
+                  key={c.text}
+                  style={{
+                    display: "flex",
+                    gap: "0.75rem",
+                    color: "rgba(255,255,255,0.5)",
+                    fontSize: "0.9rem",
+                    marginBottom: "0.75rem",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <span>{c.icon}</span>
+                  <span>{c.text}</span>
                 </div>
               ))}
             </div>
             <div>
-              <div className="cinzel" style={{ color: "#c9a227", fontSize: "0.75rem", letterSpacing: "0.2em", marginBottom: "1.25rem" }}>OUR VALUES</div>
-              <div style={{ color: "rgba(255,255,255,0.7)", fontSize: "1.8rem", lineHeight: 2, letterSpacing: "0.1em", fontFamily: "Cinzel, serif" }}>
-                {["Knowledge", "Faith", "Ethics"].map(v => (
-                  <div key={v} style={{ borderBottom: "1px solid rgba(201,162,39,0.15)", paddingBottom: "0.5rem", marginBottom: "0.5rem", fontSize: "0.9rem", color: "rgba(255,255,255,0.5)" }}>
-                    <span style={{ color: "#c9a227", marginRight: "0.5rem" }}>✦</span>{v}
+              <div
+                className="cinzel"
+                style={{
+                  color: "#c9a227",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.2em",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                OUR VALUES
+              </div>
+              <div
+                style={{
+                  color: "rgba(255,255,255,0.7)",
+                  fontSize: "1.8rem",
+                  lineHeight: 2,
+                  letterSpacing: "0.1em",
+                  fontFamily: "Cinzel, serif",
+                }}
+              >
+                {["Knowledge", "Faith", "Ethics"].map((v) => (
+                  <div
+                    key={v}
+                    style={{
+                      borderBottom: "1px solid rgba(201,162,39,0.15)",
+                      paddingBottom: "0.5rem",
+                      marginBottom: "0.5rem",
+                      fontSize: "0.9rem",
+                      color: "rgba(255,255,255,0.5)",
+                    }}
+                  >
+                    <span style={{ color: "#c9a227", marginRight: "0.5rem" }}>
+                      ✦
+                    </span>
+                    {v}
                   </div>
                 ))}
               </div>
             </div>
           </div>
-          <div style={{ borderTop: "1px solid rgba(201,162,39,0.15)", paddingTop: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
-            <div style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.8rem" }}>
+          <div
+            style={{
+              borderTop: "1px solid rgba(201,162,39,0.15)",
+              paddingTop: "1.5rem",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "1rem",
+            }}
+          >
+            <div
+              style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.8rem" }}
+            >
               © 2026 Maktab Imamia — Jamautiya Sadat. All rights reserved.
             </div>
-            <div className="cinzel" style={{ color: "rgba(201,162,39,0.5)", fontSize: "0.7rem", letterSpacing: "0.2em" }}>
+            <div
+              className="cinzel"
+              style={{
+                color: "rgba(201,162,39,0.5)",
+                fontSize: "0.7rem",
+                letterSpacing: "0.2em",
+              }}
+            >
               KNOWLEDGE · FAITH · ETHICS
             </div>
           </div>
